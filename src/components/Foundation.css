@@ -1,0 +1,165 @@
+.foundation-timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.foundation-line {
+  position: absolute;
+  left: 32px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+.foundation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 56px;
+  position: relative;
+}
+
+.foundation-dot {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--company-color), color-mix(in srgb, var(--company-color), white 20%));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 
+    0 12px 32px rgba(0,0,0,0.25),
+    inset 0 2px 4px rgba(255,255,255,0.3);
+  border: 3px solid rgba(255,255,255,0.2);
+  z-index: 2;
+  transition: all var(--transition);
+  overflow: hidden;
+}
+
+.foundation-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: brightness(1.1) contrast(1.15);
+}
+
+.foundation-item:hover .foundation-dot {
+  transform: scale(1.1) rotate(10deg);
+  box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+}
+
+.foundation-content {
+  flex: 1;
+  background: rgba(20,20,25,0.85);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  position: relative;
+}
+
+.foundation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.foundation-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--company-color);
+  background: rgba(255,255,255,0.06);
+  padding: 6px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-weight: 500;
+}
+
+.foundation-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+}
+
+.foundation-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.84rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.foundation-desc {
+  color: var(--text-90);
+  line-height: 1.75;
+  margin-bottom: 24px;
+  font-size: 0.96rem;
+}
+
+.foundation-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.foundation-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  padding: 8px 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 25px;
+  color: var(--text-80);
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.foundation-tag:hover {
+  background: var(--company-color);
+  color: #040607;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+@media (max-width: 768px) {
+  .foundation-timeline {
+    padding-left: 24px;
+  }
+  
+  .foundation-line {
+    left: 20px;
+  }
+  
+  .foundation-dot {
+    width: 52px;
+    height: 52px;
+    font-size: 1.8rem;
+  }
+  
+  .foundation-content {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .foundation-item {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 44px;
+  }
+  
+  .foundation-line {
+    display: none;
+  }
+}
